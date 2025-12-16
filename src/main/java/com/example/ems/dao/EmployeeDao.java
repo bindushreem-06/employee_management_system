@@ -5,14 +5,13 @@ import java.util.List;
 
 public interface EmployeeDao {
 
-    void save(Employee employee);
+    void saveEmployee(Employee employee);
 
-    Employee findById(Integer id);
+    Employee getEmployeeById(Integer id);
 
-    List<Employee> findAll();
+    List<Employee> getAllEmployees();
 
-    void update(Employee employee);
+    void updateEmployee(Employee employee);
 
-    void deleteById(Integer id);
+    void deleteEmployeeById(Integer id);
 }
-

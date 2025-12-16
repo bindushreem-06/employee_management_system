@@ -15,8 +15,11 @@ public class EmployeeDaoImpl implements EmployeeDao {
     private static final EntityManagerFactory emf =
             Persistence.createEntityManagerFactory("my-persistence-unit");
 
+    // =========================
+    // SAVE
+    // =========================
     @Override
-    public void save(Employee employee) {
+    public void saveEmployee(Employee employee) {
         EntityManager em = emf.createEntityManager();
         em.getTransaction().begin();
         em.persist(employee);
@@ -24,25 +27,57 @@ public class EmployeeDaoImpl implements EmployeeDao {
         em.close();
     }
 
+    // =========================
+    // FIND BY ID (with relations)
+    // =========================
     @Override
-    public Employee findById(Integer id) {
+    public Employee getEmployeeById(Integer id) {
         EntityManager em = emf.createEntityManager();
-        Employee employee = em.find(Employee.class, id);
+
+        Employee employee = em.createQuery(
+                        """
+                        select distinct e from Employee e
+                        left join fetch e.aadhar
+                        left join fetch e.addresses
+                        left join fetch e.department
+                        left join fetch e.projects
+                        where e.id = :id
+                        """,
+                        Employee.class
+                ).setParameter("id", id)
+                .getSingleResult();
+
         em.close();
         return employee;
     }
 
+    // =========================
+    // FIND ALL (with relations)
+    // =========================
     @Override
-    public List<Employee> findAll() {
+    public List<Employee> getAllEmployees() {
         EntityManager em = emf.createEntityManager();
-        List<Employee> list =
-                em.createQuery("from Employee", Employee.class).getResultList();
+
+        List<Employee> employees = em.createQuery(
+                """
+                select distinct e from Employee e
+                left join fetch e.aadhar
+                left join fetch e.addresses
+                left join fetch e.department
+                left join fetch e.projects
+                """,
+                Employee.class
+        ).getResultList();
+
         em.close();
-        return list;
+        return employees;
     }
 
+    // =========================
+    // UPDATE
+    // =========================
     @Override
-    public void update(Employee employee) {
+    public void updateEmployee(Employee employee) {
         EntityManager em = emf.createEntityManager();
         em.getTransaction().begin();
         em.merge(employee);
@@ -50,14 +85,19 @@ public class EmployeeDaoImpl implements EmployeeDao {
         em.close();
     }
 
+    // =========================
+    // DELETE
+    // =========================
     @Override
-    public void deleteById(Integer id) {
+    public void deleteEmployeeById(Integer id) {
         EntityManager em = emf.createEntityManager();
         em.getTransaction().begin();
+
         Employee employee = em.find(Employee.class, id);
         if (employee != null) {
             em.remove(employee);
         }
+
         em.getTransaction().commit();
         em.close();
     }

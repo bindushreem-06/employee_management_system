@@ -16,26 +16,26 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public void saveEmployee(Employee employee) {
-        employeeDao.save(employee);
+        employeeDao.saveEmployee(employee);
     }
 
     @Override
     public Employee getEmployeeById(Integer id) {
-        return employeeDao.findById(id);
+        return employeeDao.getEmployeeById(id);
     }
 
     @Override
     public List<Employee> getAllEmployees() {
-        return employeeDao.findAll();
+        return employeeDao.getAllEmployees();
     }
 
     @Override
     public void updateEmployee(Employee employee) {
-        employeeDao.update(employee);
+        employeeDao.updateEmployee(employee);
     }
 
     @Override
     public void deleteEmployeeById(Integer id) {
-        employeeDao.deleteById(id);
+        employeeDao.deleteEmployeeById(id);
     }
 }
